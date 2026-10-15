@@ -71,6 +71,8 @@ sidebar:
       url: "/integrate-perforce.html"
   - title: 知识和支持
     entries:
+    - title: NetApp Workload Factory for EDA 常见问题
+      url: "/faq-eda.html"
     - title: 注册以获得支持
       url: "/support-registration.html"
     - title: 获取帮助

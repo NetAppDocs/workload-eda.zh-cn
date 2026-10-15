@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: faq-eda.html 
+keywords: faq, frequently asked questions, frequently asked questions about workload factory for eda, eda, electronic design automation, fsx for ontap, latency monitoring, overview dashboard, project dashboard, perforce, ci cd, codebox 
+summary: 关于 NetApp Workload Factory for EDA 的常见问题。 
+---
+= Workload Factory for EDA 常见问题
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+本常见问题解答回答了有关适用于 EDA 的 NetApp Workload Factory 的常见问题。它侧重于在设置监控、分析延迟事件、配置仪表板和管理 CI/CD 工作流时有用的概念、术语和行为。
+
+
+
+[[latency-monitoring-and-analysis]]
+== 延迟监控和分析
+
+.为什么我需要与我的 FSx for ONTAP 文件系统关联的链接？
+需要链接才能在基本延迟分析中查看组件明细。如果没有链接，您仍然可以查看延迟、IOPS 和吞吐量图表，但不能查看详细明细。有关详细信息，请参阅 link:task-configure-latency-monitoring.html["在 Workload Factory 中为 EDA 配置延迟监控"]。
+
+.如何触发延迟警报？
+仅当相同操作类型（读取或写入）的延迟阈值和 IOPS 阈值均被超出，且这两种情况在整个选定时间范围内持续存在时，才会触发警报。要求同时满足这两个条件，可以确保高延迟发生在系统处理实际工作负载时，从而减少误报。有关详细信息，请参阅 link:learn-latency-monitoring.html["了解 Workload Factory for EDA 中的延迟监控"]。
+
+.为什么基本分析和 CloudWatch 图表之间的延迟值可能不同？
+基本分析使用 ONTAP QoS 延迟中心指标，而延迟图使用 CloudWatch 数据，这两个来源收集数据的方式不同，因此预计会有轻微差异。根本原因识别本身依赖于 ONTAP QoS 数据。有关详细信息，请参阅 link:learn-latency-monitoring.html["了解 Workload Factory for EDA 中的延迟监控"]。
+
+.延迟事件的基本分析和 AI 分析有什么区别？
+基本分析会自动在每个延迟事件上运行，并使用 ONTAP QoS 延迟中心指标来识别导致减速的组件（如 FlexCache、容量池、QoS 限制、磁盘、数据或集群）。AI 分析是可选的，可针对复杂的数据或集群问题提供更深入的调查，包括潜在的根本原因、受影响的 EC2 客户端列表以及两个或多个补救步骤。有关详细信息，请参阅 link:task-analyze-latency-issues.html["分析 Workload Factory for EDA 中的延迟问题"]。
+
+.为什么不能对延迟事件运行 AI 分析？
+如果您的帐户管理员已禁用 AI 功能，或者启用了 NetApp 管理的 AI 点数，但已达到每月预算，则无法使用 AI 分析。无论是哪种情况，都会显示一条消息，您无法使用 AI 分析。
+
+.事件表中显示了多少个延迟事件？
+仅显示每个卷的最新违规行为；不显示相同卷的早期违规行为。总共显示最多 200 个事件，随着新事件的添加，旧事件将被删除。
+
+.我多久收到一次有关延迟事件的通知？
+您可以选择两种通知频率：*每天提醒我*（推荐），等待 24 小时后再为同一个文件系统发送另一条通知；或者*通知任何延迟违规*，最多每 20 分钟通知一次。通知按文件系统而不是按卷发送，将所有受影响的卷分组为单个警报（在电子邮件中最多显示 10 个卷）。有关详细信息，请参阅link:task-configure-latency-monitoring.html["在 Workload Factory 中为 EDA 配置延迟监控"]。
+
+.帐户级和卷级延迟阈值如何相互作用？
+您在 EDA 中设置的延迟阈值默认应用于您的整个帐户。您还可以在常规存储工作负载中设置单个卷延迟阈值，这些卷级别设置对该卷具有优先权。在 EDA 中更新帐户级别阈值不会更改任何现有的卷级别设置。有关详细信息，请参阅 link:task-configure-latency-monitoring.html["在 Workload Factory 中为 EDA 配置延迟监控"]。
+
+.为什么无法保存延迟阈值配置？
+必须将关键事件阈值设置为高于警告阈值。如果将关键阈值设置为低于警告阈值，系统会显示错误，您将无法保存配置。
+
+
+
+[[dashboards]]
+== 仪表板
+
+.SSD 容量和吞吐量管理的自动化、推荐和无模式之间有什么区别？
+*仅通知（推荐）*：Workload Factory 分析使用情况并提出更改建议，但由您决定是否应用它们，让您完全掌控。*自动化*：Workload Factory 在满足配置条件时自动进行容量或吞吐量更改，无需手动工作。*无*：系统不提供建议或自动操作，因此您可以自己管理容量。有关详细信息，请参阅link:learn-overview-dashboard.html["了解 Workload Factory for EDA 中的 Overview 仪表板"]。
+
+.我可以在项目仪表板上创建多少个自定义筛选器，谁可以管理它们？
+您可以基于 AWS 标签配置最多五个自定义筛选器，每个筛选器都有一个筛选器标签、AWS 标签键名和选择类型（单选或多选）。只有打开项目仪表板的第一位管理员才能创建、更改或删除自定义筛选器——所有其他用户（包括其他管理员）只能查看筛选器。有关详细信息，请参阅link:task-configure-project-dashboard.html["在 Workload Factory 中为 EDA 配置项目仪表板"]。
+
+.如果我不在项目仪表板上配置自定义筛选器，会发生什么？
+如果您未配置任何自定义筛选器，默认筛选器（文件系统、卷类型和时间范围）仍然可用，因此您可以继续查看和使用仪表板。有关详细信息，请参阅 link:learn-project-dashboard.html["了解 Workload Factory for EDA 中的项目仪表板"]。
+
+.Projects 控制面板的 Volume 视图中显示了多少卷？
+“卷”视图仅显示每个指标的前 10 个卷（已用容量、IOPS、吞吐量）。如果您的卷数超过 10 个，则某些卷将不会显示在详细视图中。有关详细信息，请参阅 link:learn-project-dashboard.html["了解 Workload Factory for EDA 中的项目仪表板"]。
+
+
+
+[[cicd-and-perforce-integration]]
+== CI/CD 和 Perforce 集成
+
+.EDA CI/CD 中的项目和工作区是什么？
+为项目分配一个表示软件环境和工件的卷。在更新软件时，需要拍摄卷的快照以标记已知版本。用于开发、QA 或构建过程的特定软件版本的克隆称为工作区。有关详细信息，请参阅 link:learn-eda-workloads.html["了解 Workload Factory for EDA 中的 Perforce 集成"]。
+
+.删除项目时，快照和克隆会发生什么情况？
+删除项目时，与项目关联的任何代码或工件都将从卷中删除。但是，会保留项目的快照和克隆。有关详细信息，请参阅link:manage-projects.html["在 Workload Factory for EDA 中管理 EDA 项目"]。
+
+.我可以对项目克隆设置哪些限制？
+创建项目时，可以配置操作策略，包括最大保留天数（之后 Workload Factory 会删除克隆）、每个用户或组的最大克隆数以及最大克隆大小（以 GiB 为单位）。有关详细信息，请参阅 link:manage-projects.html["在 Workload Factory for EDA 中管理 EDA 项目"]。
+
+.如何将 Workload Factory for EDA 与 Perforce 集成？
+下载 P4V 集成文件，打开 P4V，转到 *工具* > *管理工具* > *HTML 选项卡*，选择 *导入 HTML 选项卡*，选择集成 XML 文件，然后转到 *视图* > *Workload Factory*。然后，Workload Factory for EDA Web UI 会作为 HTML 选项卡显示在 P4V 客户端中。有关详细信息，请参阅 link:integrate-perforce.html["将 Workload Factory for EDA 与 Perforce 集成"]。
+
+.什么是 Codebox，它如何帮助实现 EDA 工作负载的自动化？
+Codebox 是 Workload Factory 内置的基础架构即代码 (IaC) 副驾驶，可帮助您生成代码以执行 Workload Factory 支持的任何操作。它在资源创建期间提供代码片段生成，充当开发人员和 DevOps 的 IaC 副驾驶，并提供代码查看器和自动化目录以供快速重用。有关详细信息，请参阅 link:automate-codebox.html["使用 Codebox 自动化 EDA 工作负载"]。
+
+
+
+[[support]]
+== 支持
+
+.FSx for ONTAP 和 Workload Factory 本身的支持分别由谁提供？
+Amazon FSx for NetApp ONTAP 是 AWS 第一方解决方案，因此要获得支持，请使用 AWS 管理控制台中的支持中心并开启一个案例，选择“FSx for ONTAP”。有关 Workload Factory 或其应用程序和服务的一般性问题，请参阅 link:get-help-eda.html["获取 EDA 帮助"]。

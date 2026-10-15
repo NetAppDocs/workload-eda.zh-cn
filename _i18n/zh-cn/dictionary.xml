@@ -1090,4 +1090,51 @@
   <block id="e56ecd5b4053d7385c23bb7c3422bdd5" category="paragraph">如果选择 *SSD 容量*，图表将显示 SSD 使用情况，包括历史容量趋势和容量决策点。</block>
   <block id="d73906b15c9fc84c1806084ce8720a42" category="paragraph">选择不同的时间范围以查看不同时期的吞吐量或容量趋势。将鼠标悬停在图表上的决策点上，可查看特定时刻的建议或自动化操作的详细信息。使用图表中的见解可以：* 了解需要调整容量的频率 * 评估自动化或推荐模式是否更适合您的工作负载模式 * 识别重复性容量限制 * 根据增长趋势规划未来容量需求 * 对失败的自动化尝试进行故障排除</block>
   <block id="74bc5d714652a3ae18c64ee93e4ba085" category="section-title">2026年9月30日</block>
+  <block id="e52235241b1ae81de07e54f4309b150e" category="summary">关于 NetApp Workload Factory for EDA 的常见问题。</block>
+  <block id="f66051160a7d32c47d92cf8ad2688857" category="doc">Workload Factory for EDA 常见问题</block>
+  <block id="cc33bbbbd3f9fbb3177da0c1c61f4634" category="paragraph">本常见问题解答回答了有关适用于 EDA 的 NetApp Workload Factory 的常见问题。它侧重于在设置监控、分析延迟事件、配置仪表板和管理 CI/CD 工作流时有用的概念、术语和行为。</block>
+  <block id="0991282cbc6d85f17ff2290119dbcaeb" category="section-title">延迟监控和分析</block>
+  <block id="bb07c794537866c8a9ca3520557374c2" category="paragraph-title">为什么我需要与我的 FSx for ONTAP 文件系统关联的链接？</block>
+  <block id="c8ba3fe8e424cc216dc03824f4422a78" category="paragraph">需要链接才能在基本延迟分析中查看组件明细。如果没有链接，您仍然可以查看延迟、IOPS 和吞吐量图表，但不能查看详细明细。有关详细信息，请参阅 <block ref="5391d41e89444e55506cba0d78a3bf04" category="inline-link-macro-rx"></block>。</block>
+  <block id="0241c8a6f9524f1566b690099ca0ba15" category="paragraph-title">如何触发延迟警报？</block>
+  <block id="d536fed3472bf6a28c09bd448f33a8c2" category="paragraph">仅当相同操作类型（读取或写入）的延迟阈值和 IOPS 阈值均被超出，且这两种情况在整个选定时间范围内持续存在时，才会触发警报。要求同时满足这两个条件，可以确保高延迟发生在系统处理实际工作负载时，从而减少误报。有关详细信息，请参阅 <block ref="c41a62cb0a3dab1edd093b9069c9ad81" category="inline-link-macro-rx"></block>。</block>
+  <block id="4ecd3aed2a37c04fa8132c145afed8f5" category="paragraph-title">为什么基本分析和 CloudWatch 图表之间的延迟值可能不同？</block>
+  <block id="2ccd6d09fd6ae707d6b599be5d499dda" category="paragraph">基本分析使用 ONTAP QoS 延迟中心指标，而延迟图使用 CloudWatch 数据，这两个来源收集数据的方式不同，因此预计会有轻微差异。根本原因识别本身依赖于 ONTAP QoS 数据。有关详细信息，请参阅 <block ref="c41a62cb0a3dab1edd093b9069c9ad81" category="inline-link-macro-rx"></block>。</block>
+  <block id="8c1d5de09dd1820da35fc8fefd8f7940" category="paragraph-title">延迟事件的基本分析和 AI 分析有什么区别？</block>
+  <block id="3298d11cdf027bd4a1925dbe10985c2a" category="paragraph">基本分析会自动在每个延迟事件上运行，并使用 ONTAP QoS 延迟中心指标来识别导致减速的组件（如 FlexCache、容量池、QoS 限制、磁盘、数据或集群）。AI 分析是可选的，可针对复杂的数据或集群问题提供更深入的调查，包括潜在的根本原因、受影响的 EC2 客户端列表以及两个或多个补救步骤。有关详细信息，请参阅 <block ref="2db98c179e2782eb204e0186a0cf0ccd" category="inline-link-macro-rx"></block>。</block>
+  <block id="3dea98759fa9a3fcdb6250eac1152597" category="paragraph-title">为什么不能对延迟事件运行 AI 分析？</block>
+  <block id="ea2b499adf49fa56488706338e037d36" category="paragraph">如果您的帐户管理员已禁用 AI 功能，或者启用了 NetApp 管理的 AI 点数，但已达到每月预算，则无法使用 AI 分析。无论是哪种情况，都会显示一条消息，您无法使用 AI 分析。</block>
+  <block id="82039348f85a637ee0440d1460f30440" category="paragraph-title">事件表中显示了多少个延迟事件？</block>
+  <block id="4317ecdc0c7ba026aa7044aeb4f50058" category="paragraph">仅显示每个卷的最新违规行为；不显示相同卷的早期违规行为。总共显示最多 200 个事件，随着新事件的添加，旧事件将被删除。</block>
+  <block id="0856cbcbcf82fc641c03b6efb11201da" category="paragraph-title">我多久收到一次有关延迟事件的通知？</block>
+  <block id="91ec5e4ca2fe56d38aad436140deced3" category="paragraph">您可以选择两种通知频率：*每天提醒我*（推荐），等待 24 小时后再为同一个文件系统发送另一条通知；或者*通知任何延迟违规*，最多每 20 分钟通知一次。通知按文件系统而不是按卷发送，将所有受影响的卷分组为单个警报（在电子邮件中最多显示 10 个卷）。有关详细信息，请参阅<block ref="5391d41e89444e55506cba0d78a3bf04" category="inline-link-macro-rx"></block>。</block>
+  <block id="d50d912a4729c0ca5c0328c04216f93e" category="paragraph-title">帐户级和卷级延迟阈值如何相互作用？</block>
+  <block id="5e96712dd54e1e7f13500cf721f6fecc" category="paragraph">您在 EDA 中设置的延迟阈值默认应用于您的整个帐户。您还可以在常规存储工作负载中设置单个卷延迟阈值，这些卷级别设置对该卷具有优先权。在 EDA 中更新帐户级别阈值不会更改任何现有的卷级别设置。有关详细信息，请参阅 <block ref="5391d41e89444e55506cba0d78a3bf04" category="inline-link-macro-rx"></block>。</block>
+  <block id="74b91551d0adb88afedf4cad04a23698" category="paragraph-title">为什么无法保存延迟阈值配置？</block>
+  <block id="60840cfc3f99f12c310d896f46fe71fa" category="paragraph">必须将关键事件阈值设置为高于警告阈值。如果将关键阈值设置为低于警告阈值，系统会显示错误，您将无法保存配置。</block>
+  <block id="0ba8adc53c16a6ffe145978e834b02f8" category="section-title">仪表板</block>
+  <block id="53ac9b54e69f5b1478c97b32f478b57e" category="paragraph-title">SSD 容量和吞吐量管理的自动化、推荐和无模式之间有什么区别？</block>
+  <block id="a56f40201cc9c500cf8e7143fa0c8fa9" category="paragraph">*仅通知（推荐）*：Workload Factory 分析使用情况并提出更改建议，但由您决定是否应用它们，让您完全掌控。*自动化*：Workload Factory 在满足配置条件时自动进行容量或吞吐量更改，无需手动工作。*无*：系统不提供建议或自动操作，因此您可以自己管理容量。有关详细信息，请参阅<block ref="7f18cd3895a733dc80417785cac6d994" category="inline-link-macro-rx"></block>。</block>
+  <block id="6cb7c0bcff05e3fcfe2edb04f9a34089" category="paragraph-title">我可以在项目仪表板上创建多少个自定义筛选器，谁可以管理它们？</block>
+  <block id="b7482b1bee62898fcdc326829c1fd9e5" category="paragraph">您可以基于 AWS 标签配置最多五个自定义筛选器，每个筛选器都有一个筛选器标签、AWS 标签键名和选择类型（单选或多选）。只有打开项目仪表板的第一位管理员才能创建、更改或删除自定义筛选器——所有其他用户（包括其他管理员）只能查看筛选器。有关详细信息，请参阅<block ref="6d56be44586b2e0e82a2c9be80bc8297" category="inline-link-macro-rx"></block>。</block>
+  <block id="94f584d9f623d6dee69c257f53d0d03a" category="paragraph-title">如果我不在项目仪表板上配置自定义筛选器，会发生什么？</block>
+  <block id="10c1249fb7a3b883167bbde007712f11" category="paragraph">如果您未配置任何自定义筛选器，默认筛选器（文件系统、卷类型和时间范围）仍然可用，因此您可以继续查看和使用仪表板。有关详细信息，请参阅 <block ref="d6a6a413d8b4b405d1bc73fbad4548fa" category="inline-link-macro-rx"></block>。</block>
+  <block id="fbde9402fc7b4ebaabdfef2cfa1775fb" category="paragraph-title">Projects 控制面板的 Volume 视图中显示了多少卷？</block>
+  <block id="6a6bb54b545fe522e3b8298213c445b0" category="paragraph">“卷”视图仅显示每个指标的前 10 个卷（已用容量、IOPS、吞吐量）。如果您的卷数超过 10 个，则某些卷将不会显示在详细视图中。有关详细信息，请参阅 <block ref="d6a6a413d8b4b405d1bc73fbad4548fa" category="inline-link-macro-rx"></block>。</block>
+  <block id="2c4805d197c75188b1055241f883313e" category="section-title">CI/CD 和 Perforce 集成</block>
+  <block id="b17d7b01f1da248caf80ecf798b89f7a" category="paragraph-title">EDA CI/CD 中的项目和工作区是什么？</block>
+  <block id="b10a59662e36ef0e2bc4826f9f37a0ca" category="paragraph">为项目分配一个表示软件环境和工件的卷。在更新软件时，需要拍摄卷的快照以标记已知版本。用于开发、QA 或构建过程的特定软件版本的克隆称为工作区。有关详细信息，请参阅 <block ref="0b528335e20bd32b905bad6284bc2bd6" category="inline-link-macro-rx"></block>。</block>
+  <block id="b0a3a0823736576c66901dd2c3a4f261" category="paragraph-title">删除项目时，快照和克隆会发生什么情况？</block>
+  <block id="ee778915372af70d65a4567406b43c7d" category="paragraph">删除项目时，与项目关联的任何代码或工件都将从卷中删除。但是，会保留项目的快照和克隆。有关详细信息，请参阅<block ref="cfa49dbefa0c5a4fe81b5ed7dd36e956" category="inline-link-macro-rx"></block>。</block>
+  <block id="891d28f85425b3f6f627a7639eec589d" category="paragraph-title">我可以对项目克隆设置哪些限制？</block>
+  <block id="f485748bb343fe24102d50993e0d3542" category="paragraph">创建项目时，可以配置操作策略，包括最大保留天数（之后 Workload Factory 会删除克隆）、每个用户或组的最大克隆数以及最大克隆大小（以 GiB 为单位）。有关详细信息，请参阅 <block ref="cfa49dbefa0c5a4fe81b5ed7dd36e956" category="inline-link-macro-rx"></block>。</block>
+  <block id="4973303b5265a1a055acabd176496148" category="paragraph-title">如何将 Workload Factory for EDA 与 Perforce 集成？</block>
+  <block id="114aec9c8f37978318b25d9af48891f4" category="paragraph">下载 P4V 集成文件，打开 P4V，转到 *工具* &gt; *管理工具* &gt; *HTML 选项卡*，选择 *导入 HTML 选项卡*，选择集成 XML 文件，然后转到 *视图* &gt; *Workload Factory*。然后，Workload Factory for EDA Web UI 会作为 HTML 选项卡显示在 P4V 客户端中。有关详细信息，请参阅 <block ref="055bb1c33675bd9570a395ef859c7385" category="inline-link-macro-rx"></block>。</block>
+  <block id="7b6d05204723699789ef2f86d141ec22" category="paragraph-title">什么是 Codebox，它如何帮助实现 EDA 工作负载的自动化？</block>
+  <block id="5e83f1e7c06bac4c0aa97b880ffb70f9" category="paragraph">Codebox 是 Workload Factory 内置的基础架构即代码 (IaC) 副驾驶，可帮助您生成代码以执行 Workload Factory 支持的任何操作。它在资源创建期间提供代码片段生成，充当开发人员和 DevOps 的 IaC 副驾驶，并提供代码查看器和自动化目录以供快速重用。有关详细信息，请参阅 <block ref="a4c49356aa390f5fde59164fa8bed4fa" category="inline-link-macro-rx"></block>。</block>
+  <block id="db5eb84117d06047c97c9a0191b5fffe" category="section-title">支持</block>
+  <block id="30da9e9f55076827965f5bb2f2dacb45" category="paragraph-title">FSx for ONTAP 和 Workload Factory 本身的支持分别由谁提供？</block>
+  <block id="944e61de0f91bfc0cd15e211ebfe75af" category="inline-link-macro">获取 EDA 帮助</block>
+  <block id="1b3bafacd5fad351f7d20e33c6af1735" category="paragraph">Amazon FSx for NetApp ONTAP 是 AWS 第一方解决方案，因此要获得支持，请使用 AWS 管理控制台中的支持中心并开启一个案例，选择“FSx for ONTAP”。有关 Workload Factory 或其应用程序和服务的一般性问题，请参阅 <block ref="b373eb075b7d6f2dc82d0ceae72b0277" category="inline-link-macro-rx"></block>。</block>
+  <block id="7e286d8febc5746f20c7282a62edee9c" category="sidebar">NetApp Workload Factory for EDA 常见问题</block>
 </blocks>
