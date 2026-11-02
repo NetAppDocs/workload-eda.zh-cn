@@ -720,9 +720,6 @@
   <block id="b6c7799b0c3cb63df1897b6e33e5ffe9" category="list-text">*凭据*：如果配置了多个 AWS 凭据，请按特定 AWS 凭据进行筛选</block>
   <block id="dd10257a52cc4af5c67ff37ab0bb4d74" category="list-text">*区域*：按一个或多个 AWS 区域筛选</block>
   <block id="fb3123e7d905f809c3bdf82e3ceca6af" category="section-title">查看集群运行状况状态</block>
-  <block id="7da261fafbc98c685b2c0c780ccdbcf1" category="paragraph">集群运行状况状态包括以下关键领域：</block>
-  <block id="ac97fe213f96cc9db6b4ee38d70f798b" category="list-text">*延迟*：检测到的延迟事件数量</block>
-  <block id="a51f6183fddbec434723cff9a6cb22f0" category="list-text">*ONTAP 事件*：按类别（容量、可用性和保护、安全性和其他）划分的 EMS 事件数量</block>
   <block id="c569953f651916e8d6fb2a2e26996486" category="list-text">查看控制面板顶部的集群运行状况状态。</block>
   <block id="45cd3072594a40004f1648f957b11b4f" category="list-text">要查看延迟事件：</block>
   <block id="9bab24fe4c951c13841b658922a21a8b" category="list-text">选择 *Review* 以导航到 *Latency* 选项卡</block>
@@ -735,8 +732,6 @@
   <block id="37b5b20fd94de2275a255ae79e7ac8f0" category="list-text">要应用推荐，请按照推荐消息中提供的指导进行操作。</block>
   <block id="95138c66b91ee03084dfba9068536d5e" category="section-title">更改 SSD 管理模式</block>
   <block id="b689124bbd04a08329d8f616990fa06d" category="list-text">选择您的首选模式：</block>
-  <block id="84a7874f129070a914f70dd3d70a6716" category="section-title">分析容量趋势和决策点</block>
-  <block id="4dbca2bab9fb0222adee0d079e0d2127" category="paragraph">图表上的决策点表示何时：</block>
   <block id="e307894bdae8efc4f4fdacf666cf2573" category="section-title">使用集群表</block>
   <block id="88dc1144edaa697995919551780b6e93" category="list-text">在 *概述* 选项卡中，查看集群表。</block>
   <block id="8e6be07248fc78ed27f8d01305999436" category="list-text">使用搜索框按名称查找特定文件系统。</block>
@@ -890,7 +885,6 @@
   <block id="5b9d5469c481b2fd86bb70731779a54a" category="paragraph">对于每个文件系统，选择 SSD 容量的管理方式：接收手动建议或允许自动扩展。</block>
   <block id="75be33f2f4cc39082bea6e44e8406df7" category="paragraph">文件系统立即切换到新模式。如果选择"推荐"或"自动"，系统将使用设置来分析存储容量并做出决策。</block>
   <block id="65bd457971cf8d44b2a0e065d040b668" category="paragraph">使用 SSD 使用情况图表可查看存储使用情况如何随时间变化并发现规律。</block>
-  <block id="adcae559988943cef6bf4b9ce78904b2" category="list-text">*自动化决策点*：自动化系统试图增加 SSD 容量。这些点显示操作是成功还是失败。</block>
   <block id="27e86a81d2f78cd7f4181479163bbbeb" category="paragraph">集群表提供了每个 FSx for ONTAP 文件系统的详细视图以及性能和使用指标。</block>
   <block id="27a39463cff24c056326230d2490c6d4" category="list-text">*定期监控*：经常检查仪表板，以便在出现问题之前发现趋势。</block>
   <block id="5f387dd12e491b49648cab4ae9d1263e" category="list-text">**使用筛选器**：应用区域和帐户筛选器，将重点放在要审核的基础架构部分。</block>
@@ -935,7 +929,6 @@
   <block id="7e9591a005bdef4cdf16dfd575186f3b" category="paragraph">您可以调整视图，并将延迟峰值与 IOPS 和吞吐量的变化相关联。违规标记和悬停详细信息可帮助您查看超出阈值的时间，并查看检测到的违规行为的关键指标。</block>
   <block id="94865ed9933801afc860536ada02e496" category="summary">查看和分析延迟事件，以查找 FSx for ONTAP 卷的性能问题。使用基本分析和可选的 AI 分析来确定根本原因和建议的修复方法。</block>
   <block id="939c818555e5fa65655d447cc97817ae" category="section-title">查看延迟高于阈值的卷</block>
-  <block id="f06921222f3510361d45443110e72880" category="list-text">查看表中每个事件的信息。</block>
   <block id="3cd32cbc73706e6bc220ece19622d604" category="list-text">延迟分析面板提供违规行为的快速视图，包括延迟图表以及时间范围和类型的控制。选择 *查看完整分析* 以打开包含基本分析、AI 分析（可选）和其他图表的详细延迟分析页面。有关详细信息，请参阅 <block ref="6ebd25eb4c135c18dd20612e63ec5166" category="inline-link-macro-rx"></block>。</block>
   <block id="0665519f24690502dfcb8f5913d6b056" category="paragraph">在 *严重性* 列中选择一个延迟事件，以打开该事件的延迟分析面板。该面板包括提供延迟事件不同视图的选项卡。</block>
   <block id="0f76eb72044a145a7b1eb778e6653a96" category="list-text">*Basic*：显示自动分析的结果。如果链接到文件系统，它会显示组件的细分，并显示导致延迟的组件。如果不存在链接，系统会提示您添加链接。此时将显示受影响卷的 CloudWatch 指标交互式延迟图。它显示读取或写入指标，具体取决于触发事件的警报。您可以选择不同的时间范围，并使用筛选器查看所有、读取、写入或元数据操作。</block>
@@ -1035,7 +1028,6 @@
   <block id="42e48676b85dbff1f2792294e6831dc0" category="list-text">选择*添加筛选器*。</block>
   <block id="c71e0da6508887a77f334a554ab5495a" category="summary">使用概述仪表板监控集群运行状况，查看容量建议，管理 SSD 和吞吐量设置，并分析 FSx for ONTAP 文件系统的性能趋势。</block>
   <block id="4c3cb97ad8dafb44b4527de840549941" category="paragraph">使用概述仪表板检查 FSx for ONTAP 文件系统的运行状况和容量。您可以过滤数据，查看容量建议，调整 SSD 和吞吐量设置，并查看性能趋势，以帮助决定在何处放置卷以及何时扩展容量。</block>
-  <block id="3e245db3deb2fe7b566f9dfe8f122ad3" category="list-text">*文件系统弹性*：</block>
   <block id="f3e0de8b6d05c856fde2eaa835f504ef" category="section-title">查看和应用容量或吞吐量建议</block>
   <block id="e07b408f972ad269d9fed5451f31d8c9" category="paragraph">Workload Factory 会自动为每个 FSx for ONTAP 文件系统运行建议。您可以通过筛选"集群"表来查找包含建议的文件系统。</block>
   <block id="134805f5ae47607c74a2fad588bcc889" category="list-text">在*集群*表中，按相关时间或详细信息列进行筛选。</block>
@@ -1057,7 +1049,6 @@
   <block id="91455d18a42b79b1a34df0d97bfbaffd" category="list-text">*最小延迟（毫秒）*：用于确定吞吐量增加的延迟阈值</block>
   <block id="0a2daf37cc4cac8c9a3da95290e9a399" category="list-text">*最大吞吐量 (SKU)*：允许的最大吞吐量 SKU</block>
   <block id="6b482ace535080820ca5dea3bb557cb6" category="paragraph">选定的文件系统立即切换到新的吞吐量模式。</block>
-  <block id="232af3ec8ca37d39f0b49ddb6c81830a" category="list-text">*推荐决策点*：容量推荐算法确定需要额外的 SSD 容量。</block>
   <block id="0d606a9207ef786e2b3dc99ea3fe3ad8" category="list-text">**设置明确的阈值**：选择适合您的工作负载和容量计划的 SSD 使用阈值和吞吐量参数。</block>
   <block id="c6e183b5112db7515b7bc4904a3b374b" category="list-text">**快速查看建议**：筛选集群表以查找具有容量或吞吐量建议的文件系统。检查并采取措施，以避免空间耗尽。</block>
   <block id="0ecfcdfed86b687b39299cccc3380def" category="list-text">**选择正确的模式**：如果要自己批准容量或吞吐量更改，请使用 **Recommend** 模式。如果您希望系统自动管理容量或吞吐量，请使用 **Automate** 模式。</block>
@@ -1084,11 +1075,8 @@
   <block id="e920df7cb27871af178ff85a428a8b4e" category="list-text">在*高级配置*中，配置吞吐量管理参数：</block>
   <block id="39122245b5363dc3871538d2ef59784e" category="list-text">*连续违规窗口（小时）*：行动前连续违规的持续时间</block>
   <block id="a9d111294543c201d767519d991c1b8d" category="list-text">*连续违规指标 (%)*：用于确定连续违规的百分比阈值</block>
-  <block id="d385fd0ac858ff17553d407851f64c48" category="paragraph">如果关闭 SSD 容量管理，图表将仅显示过去的使用情况，而不会显示建议或自动化决策。</block>
-  <block id="1de4de358ec9c3a1cd36180e2c13a443" category="list-text">从*概述*选项卡中，在表格中选择一个文件系统名称。在集群详细信息视图中，选择*吞吐量*或*SSD 容量*选项以切换图形显示。</block>
   <block id="a01346bc61a98c025144199b0893e264" category="paragraph">如果选择*吞吐量*，图表会显示客户端吞吐量和利用率，因此您可以将需求与配置的吞吐量级别和阈值进行比较。</block>
   <block id="e56ecd5b4053d7385c23bb7c3422bdd5" category="paragraph">如果选择 *SSD 容量*，图表将显示 SSD 使用情况，包括历史容量趋势和容量决策点。</block>
-  <block id="d73906b15c9fc84c1806084ce8720a42" category="paragraph">选择不同的时间范围以查看不同时期的吞吐量或容量趋势。将鼠标悬停在图表上的决策点上，可查看特定时刻的建议或自动化操作的详细信息。使用图表中的见解可以：* 了解需要调整容量的频率 * 评估自动化或推荐模式是否更适合您的工作负载模式 * 识别重复性容量限制 * 根据增长趋势规划未来容量需求 * 对失败的自动化尝试进行故障排除</block>
   <block id="74bc5d714652a3ae18c64ee93e4ba085" category="section-title">2026年9月30日</block>
   <block id="e52235241b1ae81de07e54f4309b150e" category="summary">关于 NetApp Workload Factory for EDA 的常见问题。</block>
   <block id="f66051160a7d32c47d92cf8ad2688857" category="doc">Workload Factory for EDA 常见问题</block>
@@ -1137,4 +1125,42 @@
   <block id="944e61de0f91bfc0cd15e211ebfe75af" category="inline-link-macro">获取 EDA 帮助</block>
   <block id="1b3bafacd5fad351f7d20e33c6af1735" category="paragraph">Amazon FSx for NetApp ONTAP 是 AWS 第一方解决方案，因此要获得支持，请使用 AWS 管理控制台中的支持中心并开启一个案例，选择“FSx for ONTAP”。有关 Workload Factory 或其应用程序和服务的一般性问题，请参阅 <block ref="b373eb075b7d6f2dc82d0ceae72b0277" category="inline-link-macro-rx"></block>。</block>
   <block id="7e286d8febc5746f20c7282a62edee9c" category="sidebar">NetApp Workload Factory for EDA 常见问题</block>
+  <block id="c13ffbb74415f75e6bfbceb28746aa00" category="doc">延迟分析中的卷详细信息</block>
+  <block id="e702df4af5908b691938e2a636bf0d11" category="paragraph">您现在可以在 *详细延迟分析* 页面中查看其他卷详细信息 *卷类型*（RW/DP）、*卷样式*（FlexVol 和 FlexGroup）。</block>
+  <block id="84040e078366ab4b302c9f45a3caa89d" category="section-title">延迟事件的文件系统压力检查</block>
+  <block id="06aefa6560003b3171cd7662ef2b3d9d" category="paragraph">对于出现延迟警报的卷，您现在可以检查在事件发生时文件系统是否承受了足以影响性能的压力。您可以查看事件发生前 40 分钟的 CloudWatch 数据，并点击指向文件系统的链接进行深入调查。</block>
+  <block id="3e7850720206a5fe00f7310f49f139ef" category="inline-link-macro">了解有关分析延迟趋势的信息</block>
+  <block id="4082bd9c59dc64a78f083ec07f0f1ade" category="paragraph"><block ref="e0c19bfe1186d72bb091851a5915268f" category="inline-link-macro-rx"></block>。</block>
+  <block id="84ae0158deb3f95e6027fdf8d5ff467d" category="section-title">吞吐量决策点</block>
+  <block id="d561222faafa1c2e107d8307549a4372" category="paragraph">您现在可以查看客户端吞吐量建议和自动化决策点。将鼠标悬停在决策点上可查看详细信息，例如当前和推荐的 SKU 或时间窗口中的违规指标（%）。</block>
+  <block id="e7e1d8130eb396a11055ef0aad27b20c" category="inline-link-macro">了解决策点</block>
+  <block id="b1b6afda8cefc68653435f204de78f32" category="paragraph"><block ref="c182c1de3b13ab1f612ac32dab94169a" category="inline-link-macro-rx"></block>。</block>
+  <block id="1e67c2facf6c9ccaed8c578497980ba2" category="section-title">重新运行延迟分析</block>
+  <block id="95386ac844fe5334b9e7743d6098dfab" category="paragraph">您现在可以选择*再次运行分析*以启动卷的新延迟分析并按需刷新结果。</block>
+  <block id="1e2beb43d53ce6e7e78ce598ad680f34" category="inline-link-macro">了解有关分析延迟问题的信息</block>
+  <block id="7ab17ff19aa466bc8531cc7568dea5a6" category="paragraph"><block ref="13291cb64cb4778475d22fb041bce2e0" category="inline-link-macro-rx"></block>。</block>
+  <block id="faffdafc286086cc0dbf1bbb1be9ad24" category="section-title">文件系统压力</block>
+  <block id="b174f2d4d910ae1039afecd55cf7605d" category="paragraph">对于具有延迟警报的卷，您可以运行按需检查，以查看事件发生时文件系统是否承受了足以影响性能的压力。该检查会审查事件发生前 40 分钟的 CloudWatch 数据，并返回 *Pressured* 或 *Not pressured*。有压力的结果意味着文件系统压力影响性能和延迟的可能性超过 80%。该检查还包含指向 FSx for ONTAP 资源的链接，以便您可以查看相关指标。</block>
+  <block id="e886df54588d52e0380fc881467880b0" category="section-title">了解吞吐量决策点</block>
+  <block id="d5b00b16ab6db83fdf23282158c24ffc" category="paragraph">客户端吞吐量图表显示系统何时建议更改吞吐量或自动调整吞吐量。这些标记也会出现在图表图例中。如果吞吐量管理处于关闭状态，则图表仅显示过去的吞吐量，不会显示建议或自动更改。</block>
+  <block id="1478d9dba08b46cdbef08e98cdb80335" category="list-text">当系统检测到吞吐量需要增加时显示。将鼠标悬停在决策点上可查看详细信息。如果在同一时间戳出现多个建议，该点会显示建议的数量以及最新建议的详细信息。</block>
+  <block id="0c990789e7c8c34746cdf8245924ae90" category="list-text">当自动化系统尝试增加吞吐量时显示。将鼠标悬停在决策点上以查看详细信息。如果增加成功，还会显示新的 SKU。如果失败，则会显示简短的解释。如果同时发生多个故障，该点将显示故障数量以及最近一次故障的详细信息。</block>
+  <block id="c6f02cbeb83957a98e034aa44ac8d06b" category="paragraph">使用客户端吞吐量图表：</block>
+  <block id="bcc32ea0c2c748a56864977ad681aae4" category="list-text">查看您需要更多吞吐量的频率</block>
+  <block id="627aca367632fb159e4a6c08e87b8226" category="list-text">选择自动化模式还是推荐模式更适合您的需求</block>
+  <block id="c44c2990e89eee02f130dbf8adf9df07" category="list-text">识别反复出现的吞吐量限制</block>
+  <block id="47c3141ddd1f9f9483f34cdb8af8ae43" category="list-text">随着使用量的增长，规划未来的吞吐量需求</block>
+  <block id="77940ad0aaabd15b52dda5e8a86f480b" category="list-text">要更新结果，请选择*再次运行分析*。将开始对该卷进行新的分析，分析完成后面板会更新。</block>
+  <block id="6f751f6512545197043d490e308e9992" category="section-title">分析容量和吞吐量趋势以及决策点</block>
+  <block id="322cceacdd52c951c88a1d93df7f0dd8" category="list-text">从*概述*选项卡中，在表格中选择一个文件系统名称。</block>
+  <block id="ddbda74454b43f792ee3816b12e08af9" category="list-text">在集群详细信息视图中，选择*吞吐量*或*SSD 容量*选项以切换图形显示。</block>
+  <block id="d92136d041599b752e93710c829f0583" category="list-text">选择不同的时间范围以查看不同时期的吞吐量或容量趋势</block>
+  <block id="8d33ce28efafbfe7600930c556bcfd55" category="list-text">将鼠标悬停在图表上的决策点上，可查看特定时刻的建议或自动化操作的详细信息</block>
+  <block id="4d43a6d1e695bf0a99e5bc33d3ca3fda" category="list-text">使用图表中的见解：</block>
+  <block id="8aa0b0a22cf225f503177c8f1de7df3c" category="list-text">了解需要调整容量的频率</block>
+  <block id="dc036d0aefd6c43f7e0e90f879128e16" category="list-text">评估自动化或推荐模式是否更适合您的工作负载模式</block>
+  <block id="274e06045627d8934cd9bb52e8c64f53" category="list-text">识别重复性容量限制</block>
+  <block id="38e979158d55ae25a36aba4d97b0a8b4" category="list-text">根据增长趋势规划未来的容量需求</block>
+  <block id="2814ccd9bf1ef1faffa5931e29ee7f74" category="list-text">对失败的自动化尝试进行故障排除</block>
+  <block id="7dc50386b3284326e1114e4e7f4eb3fd" category="section-title">2026年11月1日</block>
 </blocks>
