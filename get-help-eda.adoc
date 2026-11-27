@@ -7,7 +7,7 @@ summary: 'NetApp以多种方式为 Workload Factory 及其云服务提供支持�
 = 获取有关 Workload Factory for EDA 的帮助
 :allow-uri-read: 
 :icons: font
-:imagesdir: ./media/
+:imagesdir: https://docs.netapp.com/us-en/workload-family/media/
 
 
 [role="lead"]
@@ -81,7 +81,7 @@ link:https://docs.netapp.com/us-en/storage-management-fsx-ontap/start/concept-fs
 
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-create-case.png["创建案例表单的屏幕截图，可让您向NetApp支持创建案例。"]
+image:screenshot-create-case.png["创建案例表单的屏幕截图，可让您向NetApp支持创建案例。"]
 
 
 
@@ -141,19 +141,19 @@ image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/sc
 ** 在“组织的案例”下，选择“查看”以查看与您的公司相关的所有案例。
 ** 通过选择精确的日期范围或选择不同的时间范围来修改日期范围。
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-date-range.png["案例管理页面表格上方选项的屏幕截图，可让您选择确切的日期范围或过去 7 天、30 天或 3 个月。"]
+image:screenshot-case-management-date-range.png["案例管理页面表格上方选项的屏幕截图，可让您选择确切的日期范围或过去 7 天、30 天或 3 个月。"]
 
 ** 过滤列的内容。
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-filter.png["状态列中的过滤选项的屏幕截图，可让您过滤出符合特定状态（例如“活动”或“已关闭”）的案例。"]
+image:screenshot-case-management-filter.png["状态列中的过滤选项的屏幕截图，可让您过滤出符合特定状态（例如“活动”或“已关闭”）的案例。"]
 
-** 通过选择image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/icon-table-columns.png["表格中出现的加号图标"]然后选择您想要显示的列。
+** 通过选择 image:icon-table-columns.png["表格中出现的加号图标"] 然后选择要显示的列来更改表格中显示的列。
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-columns.png["屏幕截图显示了您可以在表格中显示的列。"]
+image:screenshot-case-management-columns.png["屏幕截图显示了您可以在表格中显示的列。"]
 
 
 
-. 通过选择管理现有案例image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/icon-table-action.png["表格最后一列中出现的带有三个点的图标"]并选择其中一个可用选项：
+. 通过选择 image:icon-table-action.png["表格最后一列中出现的带有三个点的图标"] 并选择一个可用选项来管理现有个案：
 +
 ** *查看案例*：查看有关特定案例的完整详细信息。
 ** *更新案例说明*：提供有关您的问题的更多详细信息，或选择*上传文件*以附加最多五个文件。
@@ -164,6 +164,6 @@ image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/sc
 
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-actions.png["屏幕截图显示了选择表格最后一列的菜单后可以采取的操作。"]
+image:screenshot-case-management-actions.png["屏幕截图显示了选择表格最后一列的菜单后可以采取的操作。"]
 
 

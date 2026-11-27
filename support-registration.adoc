@@ -7,7 +7,7 @@ summary: 在向NetApp技术支持开具支持案例之前，您需要将NetApp�
 = 注册 Workload Factory for EDA 支持
 :allow-uri-read: 
 :icons: font
-:imagesdir: ./media/
+:imagesdir: https://docs.netapp.com/us-en/workload-family/media/
 
 
 [role="lead"]
@@ -55,7 +55,7 @@ link:https://docs.netapp.com/us-en/storage-management-fsx-ontap/start/concept-fs
 “资源”页面应该显示您的帐户已注册以获得支持。
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-support-registration.png["屏幕截图显示了帐户序列号、绿色复选框和“已注册以获得支持”字样。"]
+image:screenshot-support-registration.png["屏幕截图显示了帐户序列号、绿色复选框和“已注册以获得支持”字样。"]
 
 +
 请注意，如果其他NetApp Console用户尚未将NetApp支持站点帐户与其NetApp Console登录关联，则他们将看不到此相同的支持注册状态。但这并不意味着您的NetApp帐户未注册以获得支持。只要账户中有一个用户按照这些步骤操作过，那么你的账户就注册成功了。
@@ -93,7 +93,7 @@ image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/sc
 
 . 请在支持资源页面查找您的帐户 ID 序列号。
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-serial-number.png["帮助菜单的屏幕截图，其中支持是第一个选项"]
+image:screenshot-serial-number.png["帮助菜单的屏幕截图，其中支持是第一个选项"]
 
 . 导航至 https://register.netapp.com["NetApp 的支持注册网站"^]并选择*我不是注册的NetApp客户*。
 . 填写必填字段（带有红色星号的字段）。
