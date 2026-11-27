@@ -687,7 +687,6 @@
   <block id="91b5f8f96066d41fb5057458a69d5f81" category="list-text"><block ref="91b5f8f96066d41fb5057458a69d5f81" category="inline-link-macro-rx"></block></block>
   <block id="7c7708c4a86b73bb59e5e08ced5293bf" category="doc">分析 Workload Factory for EDA 中的延迟问题</block>
   <block id="ed960c97b9cba50c54da4a4beb0cddea" category="paragraph">在可以查看和分析延迟事件之前，您必须具有 <block ref="1a49b94c8c033bb71bcc3614a6b897ae" category="inline-link-macro-rx"></block>。</block>
-  <block id="d5f97a1cb8e0382743f28559f0c6ace7" category="list-text">潜在根本原因解释</block>
   <block id="0a3d11a9c21fb1f2a4dc021dc4a83aad" category="list-text">建议的修复步骤</block>
   <block id="f6da12ee5ed910433c51d88e2e61a406" category="paragraph">在分析延迟问题时，请考虑以下建议：</block>
   <block id="9a573596af789d1f770a6210c953bdc7" category="list-text"><block ref="9a573596af789d1f770a6210c953bdc7" category="inline-link-macro-rx"></block></block>
@@ -931,7 +930,6 @@
   <block id="939c818555e5fa65655d447cc97817ae" category="section-title">查看延迟高于阈值的卷</block>
   <block id="3cd32cbc73706e6bc220ece19622d604" category="list-text">延迟分析面板提供违规行为的快速视图，包括延迟图表以及时间范围和类型的控制。选择 *查看完整分析* 以打开包含基本分析、AI 分析（可选）和其他图表的详细延迟分析页面。有关详细信息，请参阅 <block ref="6ebd25eb4c135c18dd20612e63ec5166" category="inline-link-macro-rx"></block>。</block>
   <block id="0665519f24690502dfcb8f5913d6b056" category="paragraph">在 *严重性* 列中选择一个延迟事件，以打开该事件的延迟分析面板。该面板包括提供延迟事件不同视图的选项卡。</block>
-  <block id="0f76eb72044a145a7b1eb778e6653a96" category="list-text">*Basic*：显示自动分析的结果。如果链接到文件系统，它会显示组件的细分，并显示导致延迟的组件。如果不存在链接，系统会提示您添加链接。此时将显示受影响卷的 CloudWatch 指标交互式延迟图。它显示读取或写入指标，具体取决于触发事件的警报。您可以选择不同的时间范围，并使用筛选器查看所有、读取、写入或元数据操作。</block>
   <block id="56dacd4284bdced92c0b004472a11758" category="list-text">*AI analysis*：显示更深入的调查，以确定特定的根本原因和潜在的补救步骤。</block>
   <block id="633009349fd0d4ddd69254b14ddb614b" category="list-text">*详细延迟分析*：显示受影响卷的 CloudWatch 指标的交互式图形。这些图表显示一段时间内的延迟、IOPS 和吞吐量。它们显示读取或写入指标，具体取决于触发事件的警报。您可以选择不同的时间范围，并使用筛选器查看所有、读取、写入或元数据操作。</block>
   <block id="b40f6683a1eb1ae3afa3737db2b06397" category="list-text">查看*基本*选项卡。如果链接已连接，请打开组件细分，查看延迟的来源。如果没有链接，请选择提示以链接一个链接，以便分析组件。</block>
@@ -1163,4 +1161,24 @@
   <block id="38e979158d55ae25a36aba4d97b0a8b4" category="list-text">根据增长趋势规划未来的容量需求</block>
   <block id="2814ccd9bf1ef1faffa5931e29ee7f74" category="list-text">对失败的自动化尝试进行故障排除</block>
   <block id="7dc50386b3284326e1114e4e7f4eb3fd" category="section-title">2026年11月1日</block>
+  <block id="d27242d4c09d8c87514da12ce13686cf" category="doc">跟踪卷以进行自动 AI 分析</block>
+  <block id="68eb2bcf977ad1777848c2763968bf76" category="paragraph">您可以将卷标记为在检测到延迟问题时自动进行 AI 分析。分析结果将保存 72 小时，并包含在通知电子邮件中，以便您无需自行运行分析即可查看原因。</block>
+  <block id="7c957c99db335692d391818317e98469" category="section-title">更清晰地解释 AI 分析的根本原因</block>
+  <block id="5d5ae6579cd363d7050ca9ed9dc36998" category="paragraph">使用 AI 分析可以更清楚地解释可能导致延迟事件的原因。该分析会检查与 FlexCache、容量池和文件系统相关的问题，以及吞吐量和 IOPS 限制、高 SSD 使用率、写入饱和度以及使用相同资源的其他卷。</block>
+  <block id="d8b3a98e16ebd6e698fb6c48570112ff" category="section-title">延迟分析结果保存 72 小时</block>
+  <block id="d880e6876de7da75b637df83143f9c3e" category="paragraph">延迟分析结果现在可在界面中显示 72 小时而不是 24 小时，因此您可以查看以前对卷的分析。</block>
+  <block id="764f20ec2dd6a78505eaec1ab08fa0fb" category="section-title">DP 卷的延迟明细</block>
+  <block id="45d5d8eb50bda01c3e493da6cbdf9431" category="paragraph">基本延迟分析中的组件细分不可用于数据保护（DP）卷。</block>
+  <block id="c30b2280622d8f52334fe836e0543dd5" category="list-text">*基本*：显示自动分析的结果。如果链接到文件系统，它会显示组件的细分，并显示导致延迟的组件。如果不存在链接，系统会提示您添加链接。对于数据保护（DP）卷，组件细分不可用。此时将显示受影响卷的 CloudWatch 指标交互式延迟图。它显示读取或写入指标，具体取决于触发事件的警报。您可以选择不同的时间范围，并使用筛选器查看所有、读取、写入或元数据操作。</block>
+  <block id="c6c30df2997883eea8c8f301f7a599ac" category="list-text">潜在根本原因解释，检查 FlexCache、容量池和文件系统原因、吞吐量和 IOPS 限制、高 SSD 使用率、写入饱和度以及使用相同资源的其他卷。</block>
+  <block id="f28679041ebdc639726306886c3536d4" category="section-title">跟踪卷以进行自动分析</block>
+  <block id="5cc00eaaa4ee3f52f70cedfb04df2a66" category="paragraph">当检测到延迟事件时，跟踪的卷会自动进行 AI 分析，因此您无需启动分析即可查看原因。</block>
+  <block id="be8385142d03432caa2702e8fa2ff77d" category="list-text">要跟踪卷，请选择一个或多个卷并将其标记为已跟踪。要停止跟踪，请取消选择它们。</block>
+  <block id="2d589364448aa47e5d0c3915699388c3" category="list-text">受追踪卷在 AI 分析指示符旁边显示追踪指示符。您可以筛选表格以仅显示受追踪卷。</block>
+  <block id="65263ccaebb6988b3467ecddae578d0d" category="list-text">分析结果保存 72 小时，包括人工分析。自动分析结果显示时间戳，并显示在右侧面板的 *AI 分析* 部分和详细分析页面上。</block>
+  <block id="6729823054470da17caf1edccc7bd348" category="list-text">自动分析仅在发生新延迟事件或自上次分析已过去 24 小时后再次运行。</block>
+  <block id="0ce9ecf0ee56adb4193e9b9818ce529c" category="list-text">如果手动运行分析，它将替换当前结果。</block>
+  <block id="9d421cf9cf97c7b1555ec3673f553a82" category="list-text">跟踪的卷将在 30 天后自动取消选择。</block>
+  <block id="c555be87e5b227321ac7fe2dedfa27aa" category="list-text">通知电子邮件包括自动分析的结果。</block>
+  <block id="5fd02484bbe1124b48ec6e3c36e522cb" category="section-title">2026年11月26日</block>
 </blocks>
